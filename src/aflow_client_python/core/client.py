@@ -81,8 +81,8 @@ class AFlowClient:
                 self.logger.debug(f"Headers: {headers}")  # 添加这一行用于调试
                 response = requests.post(url, json=payload, headers=headers)
             else:
-                # 注意，对于GET方法，必须要压缩参数，否则由于空格的差异，会导致验签失败
-                headers.update({"X-A-Signature": self.sig_generator.create_signature(json.dumps(payload, separators=(',', ':')))})
+                # GET 签名原文必须与服务端 TreeMap 的排序及紧凑 JSON 一致
+                headers.update({"X-A-Signature": self.sig_generator.create_signature(json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(',', ':')))})
                 self.logger.debug(f"Headers: {headers}")  # 添加这一行用于调试
                 response = requests.get(url, params=payload, headers=headers)
             if response.status_code == 200:

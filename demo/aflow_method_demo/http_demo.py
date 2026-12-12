@@ -249,7 +249,7 @@ def query_by_order_id():
 
     payload = {"orderId": "2602250000000013"}  # 订单 ID，必填参数
 
-    str_params = json.dumps(payload, separators=(',', ':'))
+    str_params = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(',', ':'))
     print(str_params)
     headers = {
         "Content-Type": "application/json",
@@ -281,7 +281,7 @@ def all_order_list():
         "orderStatus": "ing"
     }
 
-    str_params = json.dumps(payload, separators=(',', ':'))
+    str_params = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(',', ':'))
     headers = {
         "Content-Type": "application/json",
         "X-A-Signature": sig_generator.create_signature(str_params),
@@ -304,7 +304,7 @@ def query_user_by_user_code():
     url = f"{base_url}/aflow/api/user/query_by_user_code"
     payload = {"userCode": "10000131"}
 
-    str_params = json.dumps(payload, separators=(',', ':'))
+    str_params = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(',', ':'))
     headers = {
         "Content-Type": "application/json",
         "X-A-Signature": sig_generator.create_signature(str_params),
